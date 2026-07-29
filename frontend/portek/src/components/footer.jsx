@@ -153,12 +153,6 @@ export default function Footer() {
             © {new Date().getFullYear()} Portek. {t("common.allRightsReserved")}
           </p>
           <div className="flex items-center gap-4 text-sm">
-            <NavLink
-              to="/login"
-              className="text-portek-muted hover:text-portek-green transition-colors"
-            >
-              {t("common.adminLogin")}
-            </NavLink>
             {ownerName && (
               <>
                 <span className="text-portek-border hidden sm:inline">|</span>
