@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const API_URL =
-  import.meta.env.VITE_API_URL || "https://portek-backend.onrender.com/api";
+  import.meta.env.VITE_API_URL || "https://portek.onrender.com/api";
 
 const api = axios.create({ baseURL: API_URL });
 

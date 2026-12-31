@@ -10,9 +10,10 @@ const port = process.env.PORT || 5000;
 
 // Allow requests from the deployed frontend and local dev
 const allowedOrigins = [
-  process.env.FRONTEND_URL,             // set on Render: https://portek.vercel.app
-  "https://portek.vercel.app",          // hardcoded fallback
-  "http://localhost:5173",              // local Vite dev
+  process.env.FRONTEND_URL,
+  "https://portek.vercel.app",
+  "https://portek-backend.onrender.com",
+  "http://localhost:5173",
   "http://localhost:3000",
 ].filter(Boolean);
 
@@ -53,7 +54,7 @@ app.listen(port, () => {
 
   // Keep-alive: ping self every 10 minutes to prevent Render free tier spin-down
   if (process.env.NODE_ENV === "production") {
-    const selfUrl = process.env.RENDER_EXTERNAL_URL || `https://portek-backend.onrender.com`;
+    const selfUrl = process.env.RENDER_EXTERNAL_URL || `https://portek.onrender.com`;
     setInterval(() => {
       fetch(`${selfUrl}/api/health`)
         .then(() => console.log("Keep-alive ping sent"))
