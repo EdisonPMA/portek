@@ -17,6 +17,7 @@ import {
   FaCog,
   FaSignOutAlt,
   FaTimes,
+  FaUserPlus,
 } from "react-icons/fa";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import logo from "../../assets/me.jfif";
@@ -99,6 +100,27 @@ export default function Sidebar({ open, onClose }) {
               </li>
             ))}
           </ul>
+
+          {/* Admin management */}
+          <div className="mt-4 pt-4 border-t border-portek-border">
+            <p className="text-[10px] uppercase text-portek-muted mb-3 tracking-widest px-3">
+              Admin
+            </p>
+            <NavLink
+              to="/admin/register-admin"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
+                  isActive
+                    ? "bg-portek-green/10 text-portek-green border border-portek-green/20"
+                    : "text-portek-muted hover:text-white hover:bg-portek-bg/50"
+                }`
+              }
+            >
+              <FaUserPlus className="w-4 h-4 shrink-0" />
+              <span>Register Admin</span>
+            </NavLink>
+          </div>
         </nav>
 
         <div className="border-t border-portek-border p-4 shrink-0">

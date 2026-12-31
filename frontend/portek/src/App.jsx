@@ -30,6 +30,7 @@ const AdminTestimonials  = lazy(() => import("./dashboard/pages/AdminPages").the
 const AdminSocialLinks   = lazy(() => import("./dashboard/pages/AdminPages").then(m => ({ default: m.AdminSocialLinks })));
 const AdminResume        = lazy(() => import("./dashboard/pages/AdminPages").then(m => ({ default: m.AdminResume })));
 const AdminSettings      = lazy(() => import("./dashboard/pages/AdminPages").then(m => ({ default: m.AdminSettings })));
+const RegisterAdmin      = lazy(() => import("./dashboard/pages/RegisterAdminPage"));
 
 // Spinner shown while lazy chunks download
 function AdminLoader() {
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="social-links"    element={<A><AdminSocialLinks /></A>} />
           <Route path="resume"          element={<A><AdminResume /></A>} />
           <Route path="settings"        element={<A><AdminSettings /></A>} />
+          <Route path="register-admin"  element={<A><RegisterAdmin /></A>} />
         </Route>
       </Route>
     </Routes>
