@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FaEye, FaEyeSlash, FaShieldAlt } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaShieldAlt, FaUserPlus } from "react-icons/fa";
 import { HiArrowUpRight } from "react-icons/hi2";
 import api from "../services/api";
 import { useAppSettings } from "../context/AppSettingsContext";
@@ -13,10 +13,14 @@ export default function Login() {
   const { t } = useAppSettings();
   const navigate = useNavigate();
 
-  const [isLogin, setIsLogin]           = useState(true);
+  // If a token already exists the admin is logged in — allow registering new admins
+  const isLoggedIn = !!localStorage.getItem("token");
+
+  const [isLogin, setIsLogin]           = useState(!isLoggedIn); // start on register if already logged in
   const [loading, setLoading]           = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm]                 = useState({ name: "", email: "", password: "" });
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage]           = useState("");
   const [error, setError]               = useState("");
 
@@ -28,16 +32,31 @@ export default function Login() {
     setLoading(true);
     setError("");
     setMessage("");
+
+    // Password confirmation check on register
+    if (!isLogin && form.password !== confirmPassword) {
+      setError("Passwords do not match.");
+      setLoading(false);
+      return;
+    }
+
     try {
       if (isLogin) {
         const res = await api.post("/login", { email: form.email, password: form.password });
         localStorage.setItem("token", res.data.token);
         navigate("/admin/dashboard");
       } else {
-        const res = await api.post("/register", form);
-        setMessage(res.data.message);
-        setIsLogin(true);
+        // Token is attached automatically by the axios interceptor
+        await api.post("/register", { name: form.name, email: form.email, password: form.password });
+        setMessage("Admin registered successfully.");
         setForm({ name: "", email: "", password: "" });
+        setConfirmPassword("");
+        // If we came here already logged in, go back to dashboard
+        if (isLoggedIn) {
+          setTimeout(() => navigate("/admin/dashboard"), 1500);
+        } else {
+          setIsLogin(true);
+        }
       }
     } catch (err) {
       setError(err.response?.data?.message || t("login.somethingWrong"));
@@ -49,12 +68,11 @@ export default function Login() {
     setIsLogin(toLogin);
     setError("");
     setMessage("");
+    setConfirmPassword("");
   };
 
   return (
     <div className="bg-portek-bg min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
-
-      {/* Card */}
       <div className="w-full max-w-md">
 
         {/* Header */}
@@ -65,12 +83,22 @@ export default function Login() {
             className="w-16 h-16 rounded-full object-cover object-top border-2 border-portek-green/40 mx-auto shadow-[0_0_30px_rgba(0,209,102,0.2)]"
           />
           <h1 className="mt-4 text-2xl font-bold text-white">
-            {isLogin ? t("login.welcomeBack") : t("login.createAccount")}
+            {isLogin ? t("login.welcomeBack") : "Register New Admin"}
           </h1>
           <p className="mt-1 text-portek-muted text-sm">
-            {isLogin ? t("login.signInDesc") : t("login.registerDesc")}
+            {isLogin
+              ? t("login.signInDesc")
+              : "Create a new admin account for the Portek dashboard"}
           </p>
         </div>
+
+        {/* Already logged in — register context badge */}
+        {isLoggedIn && !isLogin && (
+          <div className="mb-4 flex items-center gap-2 px-4 py-3 rounded-xl bg-portek-green/10 border border-portek-green/20 text-portek-green text-xs">
+            <FaUserPlus className="w-3.5 h-3.5 shrink-0" />
+            You are adding a new admin to your Portek dashboard.
+          </div>
+        )}
 
         {/* Form card */}
         <div className="bg-portek-card border border-portek-border rounded-2xl p-7 shadow-[0_0_60px_rgba(0,0,0,0.3)]">
@@ -87,6 +115,8 @@ export default function Login() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+
+            {/* Name — register only */}
             {!isLogin && (
               <div>
                 <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
@@ -95,12 +125,13 @@ export default function Login() {
                 <input
                   type="text" name="name" value={form.name}
                   onChange={handleChange}
-                  placeholder={t("login.fullNamePlaceholder")}
+                  placeholder="Edison Kwizera"
                   className={`${inputClass} mt-1.5`} required
                 />
               </div>
             )}
 
+            {/* Email */}
             <div>
               <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
                 {t("common.email")}
@@ -113,6 +144,7 @@ export default function Login() {
               />
             </div>
 
+            {/* Password */}
             <div>
               <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
                 {t("login.password")}
@@ -129,12 +161,29 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-portek-muted hover:text-portek-green transition-colors"
-                  aria-label={showPassword ? t("login.hidePassword") : t("login.showPassword")}
                 >
                   {showPassword ? <FaEyeSlash className="w-4 h-4" /> : <FaEye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
+
+            {/* Confirm password — register only */}
+            {!isLogin && (
+              <div>
+                <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+                  Confirm Password
+                </label>
+                <div className="relative mt-1.5">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className={`${inputClass} pr-11`} required
+                  />
+                </div>
+              </div>
+            )}
 
             <button
               type="submit" disabled={loading}
@@ -148,7 +197,7 @@ export default function Login() {
               ) : isLogin ? (
                 <>{t("login.login")} <HiArrowUpRight className="w-4 h-4" /></>
               ) : (
-                t("login.createAccount")
+                <><FaUserPlus className="w-4 h-4" /> Register Admin</>
               )}
             </button>
           </form>
@@ -157,12 +206,12 @@ export default function Login() {
           <div className="mt-6 pt-5 border-t border-portek-border text-center text-sm">
             {isLogin ? (
               <p className="text-portek-muted">
-                {t("login.noAccount")}{" "}
+                Need to add an admin?{" "}
                 <button
                   type="button" onClick={() => switchMode(false)}
                   className="text-portek-green font-semibold hover:underline"
                 >
-                  {t("login.register")}
+                  Register new admin
                 </button>
               </p>
             ) : (
@@ -179,7 +228,7 @@ export default function Login() {
           </div>
         </div>
 
-        {/* Security note + back link */}
+        {/* Footer */}
         <div className="mt-5 flex flex-col items-center gap-3">
           <div className="flex items-center gap-2 text-portek-muted text-xs">
             <FaShieldAlt className="text-portek-green w-3.5 h-3.5" />
