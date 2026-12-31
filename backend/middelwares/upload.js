@@ -1,23 +1,25 @@
-const fs = require("fs");
 const cloudinary = require("../config/cloudinary");
 
-async function uploadToCloudinary(filePath, options = {}) {
+/**
+ * Upload a file buffer to Cloudinary.
+ * Works with multer memoryStorage (req.file.buffer).
+ */
+function uploadToCloudinary(buffer, options = {}) {
   const { resourceType = "image", folder = "portek" } = options;
 
-  try {
-    const result = await cloudinary.uploader.upload(filePath, {
-      folder,
-      resource_type: resourceType === "file" ? "raw" : resourceType,
-    });
-
-    fs.unlink(filePath, () => {});
-    return result.secure_url;
-  } catch (err) {
-    if (fs.existsSync(filePath)) {
-      fs.unlink(filePath, () => {});
-    }
-    throw err;
-  }
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        resource_type: resourceType === "file" ? "raw" : resourceType,
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result.secure_url);
+      }
+    );
+    stream.end(buffer);
+  });
 }
 
 module.exports = uploadToCloudinary;

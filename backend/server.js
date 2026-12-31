@@ -8,7 +8,33 @@ const apiRouter = require("./router/index.js");
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors());
+// Allow requests from the deployed frontend and local dev
+const allowedOrigins = [
+  process.env.FRONTEND_URL,             // set on Render: https://portek.vercel.app
+  "https://portek.vercel.app",          // hardcoded fallback
+  "http://localhost:5173",              // local Vite dev
+  "http://localhost:3000",
+].filter(Boolean);
+
+// Also support any Vercel preview URL for the same project
+const VERCEL_PREVIEW = /^https:\/\/portek[a-z0-9-]*\.vercel\.app$/;
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow server-to-server / curl (no origin header)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin) || VERCEL_PREVIEW.test(origin)) {
+        return callback(null, true);
+      }
+      callback(new Error(`CORS: origin ${origin} not allowed`));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json());
 
 app.use("/api", apiRouter);

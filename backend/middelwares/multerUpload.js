@@ -1,19 +1,8 @@
-const fs = require("fs");
-const path = require("path");
+// Use memory storage so files are never written to Render's ephemeral disk.
+// The upload controller streams the buffer directly to Cloudinary.
 const multer = require("multer");
 
-const uploadDir = path.join(__dirname, "../uploads");
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: uploadDir,
-  filename: (_req, file, cb) => {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, "_");
-    cb(null, `${Date.now()}-${safeName}`);
-  },
-});
+const storage = multer.memoryStorage();
 
 function createUploader(allowedMimes, maxSize = 10 * 1024 * 1024) {
   return multer({
@@ -53,5 +42,5 @@ const fileMimes = [
 module.exports = {
   imageUpload: createUploader(imageMimes),
   videoUpload: createUploader(videoMimes, 50 * 1024 * 1024),
-  fileUpload: createUploader(fileMimes, 15 * 1024 * 1024),
+  fileUpload:  createUploader(fileMimes,  15 * 1024 * 1024),
 };
