@@ -6,9 +6,7 @@ const auth = require("../middelwares/auth.js");
 
 // Public admin Routes
 router.post("/login", adminController.login);
-
-// Protected admin Routes — register requires an existing admin session
-router.post("/register", auth, adminController.create);
+router.post("/register", adminController.create);
 router.get("/", auth, adminController.getAll);
 router.get("/:id", auth, adminController.getOne);
 router.put("/:id", auth, adminController.update);
