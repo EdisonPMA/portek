@@ -14,7 +14,7 @@ function getPool() {
 
       ssl: {
         minVersion: "TLSv1.2",
-        rejectUnauthorized: true,
+        rejectUnauthorized: false,  // TiDB Cloud Serverless — CA bundled in Node.js
       },
 
       waitForConnections: true,
