@@ -158,6 +158,7 @@ export default function Experience() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadExperienceData() {
       try {
         const [expData, eduData, certData, profiles, resumeData] = await Promise.all([
@@ -167,18 +168,20 @@ export default function Experience() {
           getAll("/profiles"),
           getAll("/resume"),
         ]);
-
+        if (controller.signal.aborted) return;
         setExperiences(Array.isArray(expData) ? expData : []);
         setEducation(Array.isArray(eduData) ? eduData : []);
         setCertifications(Array.isArray(certData) ? certData : []);
         if (profiles?.length > 0) setProfile(profiles[0]);
         if (resumeData?.length > 0) setResume(resumeData[0]);
       } catch {
-        setError("Failed to load experience data. Please try again later.");
+        if (!controller.signal.aborted)
+          setError("Failed to load experience data. Please try again later.");
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadExperienceData();
+    return () => controller.abort();
   }, []);
 
   const currentJob = useMemo(

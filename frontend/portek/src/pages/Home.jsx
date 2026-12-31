@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   FaGithub,
@@ -16,7 +16,7 @@ import { HiArrowUpRight } from "react-icons/hi2";
 import { getAll } from "../services/api";
 import { getFirstName } from "../utils/profile";
 import { useAppSettings } from "../context/AppSettingsContext";
-import fallbackPhoto from "../assets/hero.png";
+import fallbackPhoto from "../assets/me.jfif";
 
 const SOCIAL_ICONS = {
   github: FaGithub,
@@ -105,38 +105,38 @@ export default function Home() {
   const [loopIndex, setLoopIndex] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
 
-  const typingPhrases = profile.profession
-    ? [profile.profession, ...TYPING_FALLBACK.filter((p) => p !== profile.profession)]
-    : TYPING_FALLBACK;
+  const typingPhrases = useMemo(
+    () =>
+      profile.profession
+        ? [profile.profession, ...TYPING_FALLBACK.filter((p) => p !== profile.profession)]
+        : TYPING_FALLBACK,
+    [profile.profession]
+  );
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadHomeData() {
       try {
         const [profiles, links] = await Promise.all([
           getAll("/profiles"),
           getAll("/social-links"),
         ]);
-
+        if (controller.signal.aborted) return;
         if (profiles?.length > 0) {
           setProfile((prev) => ({ ...prev, ...profiles[0] }));
         }
         if (links?.length > 0) {
           setSocials(links);
         } else if (profiles?.[0]?.email) {
-          setSocials([
-            {
-              platform: "Email",
-              url: `mailto:${profiles[0].email}`,
-              icon: "email",
-            },
-          ]);
+          setSocials([{ platform: "Email", url: `mailto:${profiles[0].email}`, icon: "email" }]);
         }
       } catch {
         /* use defaults */
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadHomeData();
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {

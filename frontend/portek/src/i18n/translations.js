@@ -527,7 +527,6 @@ export const footerLinkKeys = [
   { path: "/experience", key: "nav.experience" },
   { path: "/blogs", key: "nav.blogs" },
   { path: "/contact", key: "nav.contact" },
-  { path: "/login", key: "nav.login" },
 ];
 
 export const sidebarMenuKeys = [

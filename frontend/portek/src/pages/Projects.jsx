@@ -286,6 +286,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadProjects() {
       try {
         const [projectsData, imagesData, profiles] = await Promise.all([
@@ -293,10 +294,9 @@ export default function Projects() {
           getAll("/project-images"),
           getAll("/profiles"),
         ]);
-
+        if (controller.signal.aborted) return;
         setProjects(projectsData?.length ? projectsData : FALLBACK_PROJECTS);
         if (profiles?.length > 0) setProfile(profiles[0]);
-
         const map = {};
         (imagesData || []).forEach((img) => {
           if (!map[img.project_id]) map[img.project_id] = [];
@@ -307,11 +307,12 @@ export default function Projects() {
         );
         setImageMap(map);
       } catch {
-        setProjects(FALLBACK_PROJECTS);
+        if (!controller.signal.aborted) setProjects(FALLBACK_PROJECTS);
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadProjects();
+    return () => controller.abort();
   }, []);
 
   const categories = useMemo(() => {

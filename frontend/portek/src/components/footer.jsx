@@ -11,6 +11,8 @@ import { getAll } from "../services/api";
 import { getDisplayName } from "../utils/profile";
 import { footerLinkKeys } from "../i18n/translations";
 import { useAppSettings } from "../context/AppSettingsContext";
+import PhotoLightbox from "./PhotoLightbox";
+import fallbackPhoto from "../assets/me.jfif";
 
 const SOCIAL_ICONS = {
   github: FaGithub,
@@ -29,14 +31,17 @@ export default function Footer() {
   const { t } = useAppSettings();
   const [profile, setProfile] = useState(null);
   const [socials, setSocials] = useState([]);
+  const [lightbox, setLightbox] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadFooterData() {
       try {
         const [profiles, links] = await Promise.all([
           getAll("/profiles"),
           getAll("/social-links"),
         ]);
+        if (controller.signal.aborted) return;
         if (profiles?.length > 0) setProfile(profiles[0]);
         if (links?.length > 0) setSocials(links);
       } catch {
@@ -44,6 +49,7 @@ export default function Footer() {
       }
     }
     loadFooterData();
+    return () => controller.abort();
   }, []);
 
   const ownerName = getDisplayName(profile);
@@ -61,15 +67,21 @@ export default function Footer() {
         ? t("common.currentlyBusyShort")
         : null;
 
+  const photoSrc = profile?.photo || fallbackPhoto;
+
   return (
     <footer className="bg-portek-bg border-t border-portek-border">
+      {lightbox && <PhotoLightbox src={photoSrc} alt="Profile photo" onClose={() => setLightbox(false)} />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 lg:gap-16">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-md bg-portek-green/15 border border-portek-green/40 flex items-center justify-center">
-                <span className="w-2.5 h-2.5 bg-portek-green rotate-45 rounded-sm" />
-              </span>
+              <img
+                src={photoSrc}
+                alt="Logo"
+                className="w-8 h-8 rounded-full object-cover object-top border border-portek-green/40 cursor-zoom-in"
+                onDoubleClick={() => setLightbox(true)}
+              />
               <h2 className="text-2xl font-bold text-white">Portek</h2>
             </div>
 

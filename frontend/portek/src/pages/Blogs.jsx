@@ -154,6 +154,7 @@ export default function Blogs() {
   const [modalLoading, setModalLoading] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadBlogs() {
       try {
         const [blogsData, cats, profiles] = await Promise.all([
@@ -161,15 +162,18 @@ export default function Blogs() {
           getAll("/blog-categories"),
           getAll("/profiles"),
         ]);
+        if (controller.signal.aborted) return;
         setBlogs(Array.isArray(blogsData) ? blogsData : []);
         setCategories(Array.isArray(cats) ? cats : []);
         if (profiles?.length > 0) setProfile(profiles[0]);
       } catch {
-        setError("Failed to load blog posts. Please try again later.");
+        if (!controller.signal.aborted)
+          setError("Failed to load blog posts. Please try again later.");
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadBlogs();
+    return () => controller.abort();
   }, []);
 
   const categoryNames = useMemo(() => {

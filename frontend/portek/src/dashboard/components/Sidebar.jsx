@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaTachometerAlt,
   FaUser,
@@ -19,6 +19,7 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import { useAppSettings } from "../../context/AppSettingsContext";
+import logo from "../../assets/me.jfif";
 
 const menuItems = [
   { key: "admin.dashboard", icon: FaTachometerAlt, path: "/admin/dashboard" },
@@ -40,10 +41,11 @@ const menuItems = [
 
 export default function Sidebar({ open, onClose }) {
   const { t } = useAppSettings();
+  const navigate = useNavigate();
 
   const logout = () => {
     localStorage.removeItem("token");
-    window.location.href = "/login";
+    navigate("/login");
   };
 
   return (
@@ -62,9 +64,7 @@ export default function Sidebar({ open, onClose }) {
       >
         <div className="h-16 flex items-center justify-between px-5 border-b border-portek-border shrink-0">
           <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-md bg-portek-green/15 border border-portek-green/40 flex items-center justify-center">
-              <span className="w-2.5 h-2.5 bg-portek-green rotate-45 rounded-sm" />
-            </span>
+            <img src={logo} alt="Logo" className="w-8 h-8 rounded-full object-cover object-top border border-portek-green/40" />
             <span className="text-xl font-bold text-white">
               Port<span className="text-portek-green">ek</span>
             </span>

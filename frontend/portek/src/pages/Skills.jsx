@@ -80,20 +80,23 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState("All");
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadSkills() {
       try {
         const [skillsData, profiles] = await Promise.all([
           getAll("/skills"),
           getAll("/profiles"),
         ]);
+        if (controller.signal.aborted) return;
         setSkills(skillsData?.length ? skillsData : FALLBACK_SKILLS);
         if (profiles?.length > 0) setProfile(profiles[0]);
       } catch {
-        setSkills(FALLBACK_SKILLS);
+        if (!controller.signal.aborted) setSkills(FALLBACK_SKILLS);
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadSkills();
+    return () => controller.abort();
   }, []);
 
   const categories = useMemo(() => {

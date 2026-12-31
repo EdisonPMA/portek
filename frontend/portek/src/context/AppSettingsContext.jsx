@@ -35,29 +35,21 @@ export function AppSettingsProvider({ children }) {
     localStorage.setItem(STORAGE_LANG, language);
   }, [language]);
 
-  const toggleTheme = () =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-
-  const toggleLanguage = () =>
-    setLanguage((prev) => (prev === "en" ? "rw" : "en"));
-
-  const t = (key, params) => {
-    const value =
-      getNested(translations[language], key) ??
-      getNested(translations.en, key) ??
-      key;
-    return interpolate(value, params);
-  };
-
   const value = useMemo(
     () => ({
       theme,
       language,
       setTheme,
       setLanguage,
-      toggleTheme,
-      toggleLanguage,
-      t,
+      toggleTheme: () => setTheme((prev) => (prev === "dark" ? "light" : "dark")),
+      toggleLanguage: () => setLanguage((prev) => (prev === "en" ? "rw" : "en")),
+      t: (key, params) => {
+        const value =
+          getNested(translations[language], key) ??
+          getNested(translations.en, key) ??
+          key;
+        return interpolate(value, params);
+      },
       isDark: theme === "dark",
       isEnglish: language === "en",
     }),

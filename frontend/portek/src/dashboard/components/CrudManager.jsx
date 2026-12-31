@@ -146,20 +146,23 @@ export default function CrudManager({ config }) {
   }, [endpoint]);
 
   const loadSelectOptions = useCallback(async () => {
+    const selectFields = fields.filter((f) => f.optionsFrom);
+    if (selectFields.length === 0) return;
+    const results = await Promise.all(
+      selectFields.map((field) =>
+        getAll(field.optionsFrom)
+          .then((data) => ({
+            name: field.name,
+            options: data.map((item) => ({
+              id: item.id,
+              label: item[field.optionLabel || "name"],
+            })),
+          }))
+          .catch(() => ({ name: field.name, options: [] }))
+      )
+    );
     const opts = {};
-    for (const field of fields) {
-      if (field.optionsFrom) {
-        try {
-          const data = await getAll(field.optionsFrom);
-          opts[field.name] = data.map((item) => ({
-            id: item.id,
-            label: item[field.optionLabel || "name"],
-          }));
-        } catch {
-          opts[field.name] = [];
-        }
-      }
-    }
+    results.forEach(({ name, options }) => { opts[name] = options; });
     setSelectOptions(opts);
   }, [fields]);
 

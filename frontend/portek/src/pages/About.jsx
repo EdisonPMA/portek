@@ -17,7 +17,7 @@ import {
 import { HiArrowUpRight } from "react-icons/hi2";
 import { getAll } from "../services/api";
 import { useAppSettings } from "../context/AppSettingsContext";
-import fallbackPhoto from "../assets/hero.png";
+import fallbackPhoto from "../assets/me.jfif";
 
 const DEFAULT_PROFILE = {
   profession: "Full Stack Developer",
@@ -89,6 +89,7 @@ export default function About() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadAboutData() {
       try {
         const [profiles, skillsData, expData, eduData, certData, resumeData] =
@@ -100,23 +101,20 @@ export default function About() {
             getAll("/certifications"),
             getAll("/resume"),
           ]);
-
-        if (profiles?.length > 0) {
-          setProfile((prev) => ({ ...prev, ...profiles[0] }));
-        }
+        if (controller.signal.aborted) return;
+        if (profiles?.length > 0) setProfile((prev) => ({ ...prev, ...profiles[0] }));
         setSkills(skillsData?.length ? skillsData : FALLBACK_SKILLS);
         setExperiences(expData || []);
         setEducation(eduData || []);
         setCertifications(certData || []);
-        if (resumeData?.length > 0) {
-          setResume(resumeData[0]);
-        }
+        if (resumeData?.length > 0) setResume(resumeData[0]);
       } catch {
-        setSkills(FALLBACK_SKILLS);
+        if (!controller.signal.aborted) setSkills(FALLBACK_SKILLS);
       }
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
     loadAboutData();
+    return () => controller.abort();
   }, []);
 
   const photoSrc = profile.photo || fallbackPhoto;

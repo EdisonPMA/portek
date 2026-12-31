@@ -4,6 +4,8 @@ import { HiArrowUpRight } from "react-icons/hi2";
 import { navLinkKeys } from "../i18n/translations";
 import { useAppSettings } from "../context/AppSettingsContext";
 import SettingsControls from "./SettingsControls";
+import PhotoLightbox from "./PhotoLightbox";
+import logo from "../assets/me.jfif";
 
 const linkClass = ({ isActive }) =>
   `relative pb-1 transition-colors duration-300 ${
@@ -19,16 +21,21 @@ const activeUnderline = ({ isActive }) =>
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [lightbox, setLightbox] = useState(false);
   const { t } = useAppSettings();
 
   return (
     <header translate="no" className="sticky top-0 z-50 bg-portek-bg/90 backdrop-blur-md border-b border-portek-border">
+      {lightbox && <PhotoLightbox src={logo} alt="Profile photo" onClose={() => setLightbox(false)} />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] items-center h-16 lg:h-[4.5rem]">
           <NavLink to="/" className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-md bg-portek-green/15 border border-portek-green/40 flex items-center justify-center">
-              <span className="w-2.5 h-2.5 bg-portek-green rotate-45 rounded-sm" />
-            </span>
+            <img
+              src={logo}
+              alt="Logo"
+              className="w-8 h-8 rounded-full object-cover object-top border border-portek-green/40 cursor-zoom-in"
+              onDoubleClick={(e) => { e.preventDefault(); setLightbox(true); }}
+            />
             <span className="text-xl font-bold text-white tracking-tight">
               Portek
             </span>
@@ -63,9 +70,12 @@ export default function Navbar() {
 
         <div className="flex md:hidden items-center justify-between h-16">
           <NavLink to="/" className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-md bg-portek-green/15 border border-portek-green/40 flex items-center justify-center">
-              <span className="w-2 h-2 bg-portek-green rotate-45 rounded-sm" />
-            </span>
+            <img
+              src={logo}
+              alt="Logo"
+              className="w-7 h-7 rounded-full object-cover object-top border border-portek-green/40 cursor-zoom-in"
+              onDoubleClick={(e) => { e.preventDefault(); setLightbox(true); }}
+            />
             <span className="text-lg font-bold text-white">Portek</span>
           </NavLink>
 

@@ -1,14 +1,16 @@
-import { FaBars, FaBell, FaSignOutAlt, FaUserCircle } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { FaBars, FaBell, FaSignOutAlt } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import SettingsControls from "../../components/SettingsControls";
+import profilePhoto from "../../assets/me.jfif";
 
 export default function Topbar({ onMenuClick, title = "Admin Dashboard" }) {
   const { t } = useAppSettings();
+  const navigate = useNavigate();
 
   const logout = () => {
     localStorage.removeItem("token");
-    window.location.href = "/login";
+    navigate("/login");
   };
 
   return (
@@ -44,7 +46,7 @@ export default function Topbar({ onMenuClick, title = "Admin Dashboard" }) {
         </button>
 
         <div className="hidden sm:flex items-center gap-2">
-          <FaUserCircle className="text-2xl text-portek-green" />
+          <img src={profilePhoto} alt="Admin" className="w-8 h-8 rounded-full object-cover object-top border border-portek-green/40" />
           <div className="text-right">
             <p className="text-sm font-medium text-white leading-none">{t("admin.admin")}</p>
             <p className="text-[10px] text-portek-muted">{t("admin.administrator")}</p>
