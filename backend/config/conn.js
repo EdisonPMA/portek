@@ -7,15 +7,18 @@ function getPool() {
   if (!pool) {
     pool = mysql.createPool({
       host: process.env.DB_HOST,
-      port: Number(process.env.DB_PORT) || 4000,   // TiDB Cloud default port
+      port: Number(process.env.DB_PORT) || 3306,
       user: process.env.DB_USER,
       password: process.env.DB_PASS,
       database: process.env.DB_NAME,
 
-      ssl: {
-        minVersion: "TLSv1.2",
-        rejectUnauthorized: false,  // TiDB Cloud Serverless — CA bundled in Node.js
-      },
+      // Use SSL only for remote hosts (TiDB Cloud); skip for localhost
+      ...(process.env.DB_HOST !== "localhost" && {
+        ssl: {
+          minVersion: "TLSv1.2",
+          rejectUnauthorized: false,
+        },
+      }),
 
       waitForConnections: true,
       connectionLimit: 10,
