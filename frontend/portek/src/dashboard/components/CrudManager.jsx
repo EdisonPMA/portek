@@ -201,8 +201,12 @@ export default function CrudManager({ config }) {
 
   const loadData = useCallback(async () => {
     setLoading(true);
-    try { setRows(Array.isArray(await getAll(endpoint)) ? await getAll(endpoint) : []); }
-    catch { setError("Failed to load. Check connection."); }
+    try {
+      const data = await getAll(endpoint);
+      setRows(Array.isArray(data) ? data : []);
+    } catch {
+      setError("Failed to load. Check connection.");
+    }
     setLoading(false);
   }, [endpoint]);
 
