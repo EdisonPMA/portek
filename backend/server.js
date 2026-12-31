@@ -12,7 +12,6 @@ const port = process.env.PORT || 5000;
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   "https://portek.vercel.app",
-  "https://portek-backend.onrender.com",
   "http://localhost:5173",
   "http://localhost:3000",
 ].filter(Boolean);
