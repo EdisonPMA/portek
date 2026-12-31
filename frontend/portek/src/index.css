@@ -60,6 +60,10 @@ body {
   color: rgba(26, 35, 50, 0.8);
 }
 
+[data-theme="light"] .text-white\/70 {
+  color: rgba(26, 35, 50, 0.75);
+}
+
 [data-theme="light"] .hover\:text-white:hover {
   color: var(--color-portek-text);
 }
@@ -98,6 +102,54 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Form labels — visible in both dark and light mode ── */
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.375rem;
+}
+
+[data-theme="light"] .form-label {
+  color: rgba(26, 35, 50, 0.75);
+}
+
+/* ── Form inputs — dark mode ── */
+.form-input {
+  width: 100%;
+  background-color: var(--color-portek-bg);
+  border: 1px solid var(--color-portek-border);
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-portek-text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input::placeholder {
+  color: color-mix(in srgb, var(--color-portek-muted) 50%, transparent);
+}
+
+.form-input:focus {
+  border-color: rgba(0, 209, 102, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 209, 102, 0.1);
+}
+
+[data-theme="light"] .form-input {
+  background-color: #ffffff;
+  border-color: #dde3ea;
+  color: #1a2332;
+}
+
+[data-theme="light"] .form-input:focus {
+  border-color: rgba(0, 209, 102, 0.6);
+  box-shadow: 0 0 0 3px rgba(0, 209, 102, 0.12);
 }
 
 .hero-glow {

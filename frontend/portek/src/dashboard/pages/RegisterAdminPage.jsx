@@ -4,8 +4,7 @@ import { FaEye, FaEyeSlash, FaUserPlus, FaShieldAlt } from "react-icons/fa";
 import { HiArrowUpRight } from "react-icons/hi2";
 import api from "../../services/api";
 
-const inputClass =
-  "w-full mt-1.5 bg-portek-bg border border-portek-border rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-portek-green/50 focus:ring-1 focus:ring-portek-green/20 placeholder:text-portek-muted/50 transition-colors";
+const inputClass = "form-input mt-1.5";
 
 export default function RegisterAdminPage() {
   const navigate = useNavigate();
@@ -81,7 +80,7 @@ export default function RegisterAdminPage() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+            <label className="form-label">
               Full Name
             </label>
             <input
@@ -93,7 +92,7 @@ export default function RegisterAdminPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+            <label className="form-label">
               Email Address
             </label>
             <input
@@ -105,7 +104,7 @@ export default function RegisterAdminPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+            <label className="form-label">
               Password
             </label>
             <div className="relative">
@@ -127,7 +126,7 @@ export default function RegisterAdminPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+            <label className="form-label">
               Confirm Password
             </label>
             <input

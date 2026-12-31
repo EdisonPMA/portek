@@ -30,8 +30,7 @@ const DEFAULT_PROFILE = {
   availability_status: "Available",
 };
 
-const inputClass =
-  "w-full mt-1 bg-portek-bg border border-portek-border rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-portek-green/50 focus:ring-1 focus:ring-portek-green/20 placeholder:text-portek-muted/40 transition-colors";
+const inputClass = "form-input mt-1";
 
 const isUrlIcon = (v) => typeof v === "string" && /^https?:\/\//i.test(v);
 
@@ -197,7 +196,7 @@ export default function Contact() {
               <form onSubmit={handleFormSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-white/80 uppercase tracking-wide">
+                    <label className="form-label">
                       {t("common.name")} *
                     </label>
                     <input
@@ -208,7 +207,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-white/80 uppercase tracking-wide">
+                    <label className="form-label">
                       {t("common.email")} *
                     </label>
                     <input
@@ -220,7 +219,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-white/80 uppercase tracking-wide">
+                  <label className="form-label">
                     {t("contact.subject")}
                   </label>
                   <input
@@ -231,7 +230,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-white/80 uppercase tracking-wide">
+                  <label className="form-label">
                     {t("contact.message")} *
                   </label>
                   <textarea

@@ -6,8 +6,7 @@ import api from "../services/api";
 import { useAppSettings } from "../context/AppSettingsContext";
 import logo from "../assets/me.jfif";
 
-const inputClass =
-  "w-full bg-portek-bg border border-portek-border rounded-xl px-4 py-3 text-white text-sm placeholder:text-portek-muted/50 outline-none focus:border-portek-green/50 focus:ring-1 focus:ring-portek-green/20 transition-colors";
+const inputClass = "form-input";
 
 export default function Login() {
   const { t } = useAppSettings();
@@ -92,28 +91,28 @@ export default function Login() {
 
             {!isLogin && (
               <div>
-                <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+                <label className="form-label">
                   {t("login.fullName")}
                 </label>
                 <input type="text" name="name" value={form.name}
                   onChange={handleChange} placeholder="Full name"
-                  className={`${inputClass} mt-1.5`} required
+                  className={`${inputClass}`} required
                 />
               </div>
             )}
 
             <div>
-              <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+              <label className="form-label">
                 {t("common.email")}
               </label>
               <input type="email" name="email" value={form.email}
                 onChange={handleChange} placeholder="admin@example.com"
-                className={`${inputClass} mt-1.5`} required
+                className={`${inputClass}`} required
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+              <label className="form-label">
                 {t("login.password")}
               </label>
               <div className="relative mt-1.5">
@@ -130,12 +129,12 @@ export default function Login() {
 
             {!isLogin && (
               <div>
-                <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+                <label className="form-label">
                   Confirm Password
                 </label>
                 <input type={showPw ? "text" : "password"} value={confirm}
                   onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••"
-                  className={`${inputClass} mt-1.5`} required
+                  className={`${inputClass}`} required
                 />
               </div>
             )}

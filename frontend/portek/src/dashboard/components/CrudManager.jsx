@@ -16,7 +16,7 @@ import {
 const uploadTypes = ["image", "video", "file", "icon"];
 
 const inputClass =
-  "w-full mt-1.5 bg-portek-bg border border-portek-border rounded-xl px-3.5 py-2.5 text-white text-sm outline-none focus:border-portek-green/50 focus:ring-1 focus:ring-portek-green/20 placeholder:text-portek-muted/50 transition-colors";
+  "form-input mt-1.5";
 
 function buildEmptyForm(fields) {
   const f = {};
@@ -136,8 +136,7 @@ function EntityForm({ fields, form, onChange, selectOptions }) {
               <input type="checkbox" checked={!!form[field.name]} onChange={(e) => onChange(field.name, e.target.checked)} className="sr-only" />
               <span className="text-sm text-white/90">{field.label}</span>
             </label>
-          );
-        }
+          );        }
 
         if (field.type === "select") {
           const options = field.optionsFrom
@@ -145,7 +144,7 @@ function EntityForm({ fields, form, onChange, selectOptions }) {
             : (field.options || []).map((o) => ({ id: o, label: o }));
           return (
             <div key={field.name} className={isFull ? "sm:col-span-2" : ""}>
-              <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+              <label className="form-label">
                 {field.label}{field.required && <span className="text-portek-green ml-1">*</span>}
               </label>
               <select value={value} onChange={(e) => onChange(field.name, e.target.value)} className={inputClass} required={field.required}>
@@ -158,7 +157,7 @@ function EntityForm({ fields, form, onChange, selectOptions }) {
 
         return (
           <div key={field.name} className={isFull ? "sm:col-span-2" : ""}>
-            <label className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+            <label className="form-label">
               {field.label}{field.required && <span className="text-portek-green ml-1">*</span>}
             </label>
             {field.type === "textarea" ? (
