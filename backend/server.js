@@ -50,4 +50,14 @@ app.get("/api/health", (_req, res) => {
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
+
+  // Keep-alive: ping self every 10 minutes to prevent Render free tier spin-down
+  if (process.env.NODE_ENV === "production") {
+    const selfUrl = process.env.RENDER_EXTERNAL_URL || `https://portek-backend.onrender.com`;
+    setInterval(() => {
+      fetch(`${selfUrl}/api/health`)
+        .then(() => console.log("Keep-alive ping sent"))
+        .catch(() => {});
+    }, 10 * 60 * 1000); // every 10 minutes
+  }
 });
