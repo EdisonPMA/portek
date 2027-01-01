@@ -48,7 +48,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ success: true, message: "Portek API is running" });
 });
 
-app.listen(port, () => {
+app.listen(port, "0.0.0.0", () => {
   console.log(`Server is running on port ${port}`);
 
   // Keep-alive: ping self every 10 minutes to prevent Render free tier spin-down
@@ -58,6 +58,6 @@ app.listen(port, () => {
       fetch(`${selfUrl}/api/health`)
         .then(() => console.log("Keep-alive ping sent"))
         .catch(() => {});
-    }, 10 * 60 * 1000); // every 10 minutes
+    }, 10 * 60 * 1000);
   }
 });

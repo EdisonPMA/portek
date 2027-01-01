@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash, FaUserPlus, FaShieldAlt } from "react-icons/fa";
-import { HiArrowUpRight } from "react-icons/hi2";
 import api from "../../services/api";
 
 const inputClass = "form-input mt-1.5";

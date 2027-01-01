@@ -59,21 +59,17 @@ export default function Contact() {
           getAll("/social-links"),
         ]);
         if (controller.signal.aborted) return;
-        if (profiles?.length > 0) setProfile((p) => ({ ...p, ...profiles[0] }));
+        const p = profiles?.length > 0 ? { ...DEFAULT_PROFILE, ...profiles[0] } : DEFAULT_PROFILE;
+        setProfile(p);
         if (links?.length > 0) setSocials(links);
+        // Set greeting here — same tick as data load, no extra render
+        setChatMessages([{ role: "assistant", content: buildAiGreeting(p) }]);
       } catch { /* use defaults */ }
       if (!controller.signal.aborted) setLoading(false);
     }
     load();
     return () => controller.abort();
   }, []);
-
-  // Set AI greeting once data is loaded
-  useEffect(() => {
-    if (loading) return;
-    setChatMessages([{ role: "assistant", content: buildAiGreeting(profile) }]);
-  }, [loading]); // eslint-disable-line react-hooks/exhaustive-deps
-
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatMessages, chatLoading]);

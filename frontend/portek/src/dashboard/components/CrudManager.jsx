@@ -5,7 +5,7 @@ import DataTable from "./DataTable";
 import Modal from "./Modal";
 import FileUploadField from "./FileUploadField";
 import {
-  FaPlus, FaSearch, FaEdit, FaTrash, FaEye,
+  FaPlus, FaSearch, FaEdit, FaTrash,
   FaUser, FaBriefcase, FaRocket, FaSmile, FaCode,
   FaCheckCircle,
 } from "react-icons/fa";

@@ -1,4 +1,4 @@
-import { FaEdit, FaTrash, FaEye } from "react-icons/fa";
+import { FaEdit, FaTrash } from "react-icons/fa";
 
 function formatCell(value) {
   if (value === null || value === undefined) return "—";
